@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coursekit-contracts"
+version = "1.0.2"
+description = "Shared JSON Schema contracts, golden fixtures, and CLI exit-code spec for the CourseKit ecosystem"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+    "jsonschema[format-nongpl]>=4.20,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sqxart/coursekit-contracts"
+Repository = "https://github.com/sqxart/coursekit-contracts"
+Issues = "https://github.com/sqxart/coursekit-contracts/issues"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

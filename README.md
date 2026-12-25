@@ -49,7 +49,8 @@ coursekit-contracts/
 需要 Python 3.12+，安装 `jsonschema` 与 `pytest` 后直接运行测试：
 
 ```bash
-python -m pip install "jsonschema>=4.20,<5" "pytest>=8.0"
+python -m pip install -e ".[dev]"
+# 或直接安装校验依赖：python -m pip install "jsonschema[format-nongpl]>=4.20,<5" "pytest>=8.0"
 python -X utf8 -m pytest tests -v
 ```
 

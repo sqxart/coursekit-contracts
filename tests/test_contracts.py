@@ -154,6 +154,20 @@ def test_assignment_figure_path_rejected() -> None:
     assert error.value.validator == "pattern"
 
 
+@pytest.mark.parametrize("bad_dt", ["not-a-datetime", "2026-12-14", "2026-12-14T12:00:00"])
+def test_datetime_format_checker_rejects_invalid_rfc3339(bad_dt: str) -> None:
+    """FormatChecker 必须实际启用 date-time 校验并拒绝非 RFC 3339 字符串。"""
+    checker = FormatChecker()
+    assert "date-time" in checker.checkers, "缺少 date-time FormatChecker（需安装 jsonschema[format-nongpl]）"
+    schema = _load_json(SCHEMAS_DIR / "assignment-packet.schema.json")
+    validator = Draft202012Validator(schema, format_checker=checker)
+    packet = _load_json(VALID_DIR / "assignment_solved.json")
+    packet["review"]["confirmed_at"] = bad_dt
+    with pytest.raises(jsonschema.ValidationError) as error:
+        validator.validate(packet)
+    assert error.value.validator == "format"
+
+
 def test_prompt_envelope_deterministic_golden_render() -> None:
     """PromptEnvelope 确定性渲染结果必须与黄金样例逐字节一致。"""
     envelope = _load_json(VALID_DIR / "prompt_explain.json")
